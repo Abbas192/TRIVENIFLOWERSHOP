@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Triveni Flower Shop | Hyderabad</title>
+  <meta name="description" content="Triveni Flower Shop, Gudimalkapur, Hyderabad — fresh flowers, wedding garlands, bouquets, stage & home decoration. Call +91 95020 26562.">
+  <link rel="canonical" href="https://example.com/"> <!-- update to your real URL -->
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Basic reset & variables */
+    :root{
+      --brand-1: #ff4d6d;
+      --brand-2: #ff9a8b;
+      --bg: #fffaf9;
+      --text: #333;
+      --card-shadow: rgba(0,0,0,.08);
+      --radius: 15px;
+      --max-width: 1200px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: 'Poppins', sans-serif;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link{
+      position:absolute;
+      left: -999px;
+      top: auto;
+      width:1px;
+      height:1px;
+      overflow:hidden;
+    }
+    .skip-link:focus{
+      left: 1rem;
+      top: 1rem;
+      width:auto;
+      height:auto;
+      background:#000;
+      color:#fff;
+      padding:.5rem .75rem;
+      border-radius:6px;
+      z-index:1001;
+    }
+
+    header{
+      background: linear-gradient(135deg,var(--brand-1),var(--brand-2));
+      color:white;
+      padding:18px 6%;
+      position: sticky;
+      top:0;
+      z-index:1000;
+      box-shadow: 0 2px 6px rgba(0,0,0,.08);
+    }
+    .container{
+      max-width:var(--max-width);
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:1rem;
+    }
+
+    .logo{font-size:22px;font-weight:700;display:flex;align-items:center;gap:.5rem}
+    nav{display:flex;align-items:center;gap:1rem}
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:18px;
+      font-weight:600;
+      transition:opacity .15s;
+    }
+    nav a:focus, nav a:hover{opacity:.9;outline:none}
+    /* Mobile toggle */
+    .nav-toggle{
+      display:none;
+      background:transparent;
+      border:2px solid rgba(255,255,255,.18);
+      color:white;
+      padding:.35rem .6rem;
+      border-radius:8px;
+      font-weight:600;
+    }
+
+    /* Hero */
+    .hero{
+      min-height:70vh;
+      background-image: url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=80');
+      background-position:center;
+      background-size:cover;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:white;
+      padding:4rem 6%;
+    }
+    .hero-content{
+      background:rgba(0,0,0,.45);
+      padding:40px;
+      border-radius:18px;
+      max-width:900px;
+    }
+    .hero h1{font-size:44px;margin-bottom:14px}
+    .hero p{font-size:18px;margin-bottom:20px}
+
+    .btn{
+      display:inline-block;
+      background:var(--brand-1);
+      color:white;
+      padding:12px 28px;
+      text-decoration:none;
+      border-radius:40px;
+      font-weight:600;
+      transition:transform .15s, background .15s;
+      border:0;
+      cursor:pointer;
+    }
+    .btn:hover,.btn:focus{transform:translateY(-3px); background:#d6336c; outline:none}
+    a.btn:focus{box-shadow:0 0 0 3px rgba(255,77,109,.18);}
+
+    /* Page sections */
+    main{max-width:var(--max-width);margin:0 auto;padding:3rem 6%}
+    section{padding:56px 0}
+    .section-title{text-align:center;font-size:34px;margin-bottom:36px;color:var(--brand-1)}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+    .about img{width:100%;border-radius:12px;display:block;object-fit:cover;height:340px}
+
+    /* Services */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .card{background:white;padding:22px;border-radius:12px;box-shadow:0 10px 25px var(--card-shadow);transition:transform .2s}
+    .card:hover{transform:translateY(-6px)}
+    .card h3{color:var(--brand-1);margin-bottom:10px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:12px;display:block}
+
+    /* Contact */
+    .contact{background:#ffe5ec;border-radius:12px;padding:20px}
+    .contact-info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .info{background:white;padding:18px;border-radius:10px}
+
+    footer{background:#111;color:white;text-align:center;padding:22px;margin-top:32px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero h1{font-size:32px}
+      .about{grid-template-columns:1fr}
+      .about img{height:260px}
+    }
+    @media (max-width:768px){
+      .container{padding:0}
+      nav{position:fixed;inset:auto 0 0 0;background:linear-gradient(180deg,rgba(0,0,0,.9),rgba(0,0,0,.95));flex-direction:column;gap:0;transform:translateY(100%);transition:transform .25s;padding:1.5rem;border-top-left-radius:12px;border-top-right-radius:12px}
+      nav a{color:white;padding:12px 18px;width:100%;border-top:1px solid rgba(255,255,255,.04)}
+      nav.visible{transform:translateY(0)}
+      .nav-toggle{display:inline-block}
+      header{padding:12px 4%}
+      .hero{min-height:55vh;padding:3rem 4%}
+      .hero-content{padding:20px}
+    }
+
+    /* Focus visible for keyboard users */
+    :focus{outline:none}
+    :focus-visible{outline:3px solid rgba(0,0,0,.12);outline-offset:2px}
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container" role="banner">
+      <div class="logo" aria-hidden="false">🌸 <span style="letter-spacing:.2px">Triveni Flower Shop</span></div>
+
+      <button class="nav-toggle" id="navToggle" aria-controls="primaryNav" aria-expanded="false" aria-label="Open menu">
+        Menu
+      </button>
+
+      <nav id="primaryNav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Flowers</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="tel:+919502026562" class="btn" style="margin-left:12px">Call Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" role="region" aria-label="Fresh flowers hero">
+    <div class="hero-content" aria-hidden="false">
+      <h1>Fresh Flowers for Every Occasion</h1>
+      <p>Wedding Garlands • Bouquets • Stage Decoration • Home Decoration • Temple Flowers</p>
+      <a href="tel:+919502026562" class="btn">Call Now</a>
+    </div>
+  </section>
+
+  <main id="main">
+    <section id="about" aria-labelledby="aboutTitle">
+      <h2 id="aboutTitle" class="section-title">About Us</h2>
+
+      <div class="about">
+        <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=800&q=80" alt="Bouquets and flowers at Triveni Flower Shop" loading="lazy">
+
+        <div>
+          <h3>Welcome to Triveni Flower Shop</h3>
+          <p>Located in Gudimalkapur, Hyderabad, Triveni Flower Shop is a trusted flower market offering fresh flowers, wedding garlands, bouquets, stage decorations, home decorations, temple flowers, roses, marigolds, gerberas, chrysanthemums and more.</p>
+          <p>We are committed to providing high-quality flowers for weddings, festivals, birthdays, anniversaries, and all special occasions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" aria-labelledby="servicesTitle">
+      <h2 id="servicesTitle" class="section-title">Our Services</h2>
+
+      <div class="services">
+        <div class="card"><h3>💐 Flower Bouquets</h3><p>Beautiful bouquets for birthdays, anniversaries and celebrations.</p></div>
+        <div class="card"><h3>🌹 Wedding Garlands</h3><p>Traditional bridal and groom garlands made with fresh flowers.</p></div>
+        <div class="card"><h3>🎉 Stage Decoration</h3><p>Elegant decorations for weddings, receptions and events.</p></div>
+        <div class="card"><h3>🏡 Home Decoration</h3><p>Fresh floral decoration for homes, poojas and festivals.</p></div>
+        <div class="card"><h3>🌼 Fresh Flowers</h3><p>Roses, Marigolds, Gerberas, Jasmine, Chrysanthemums and more.</p></div>
+        <div class="card"><h3>🚚 Bulk Orders</h3><p>Wholesale flowers for weddings, events and businesses.</p></div>
+      </div>
+    </section>
+
+    <section id="gallery" aria-labelledby="galleryTitle">
+      <h2 id="galleryTitle" class="section-title">Gallery</h2>
+
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=800&q=80" alt="Wedding floral arrangements" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1527066236128-2ff79f7b9705?auto=format&fit=crop&w=800&q=80" alt="Colorful mixed bouquets" loading="lazy">
+        <img src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=80" alt="Garlands and marigold decorations" loading="lazy">
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contactTitle">
+      <h2 id="contactTitle" class="section-title">Contact Us</h2>
+
+      <div class="contact">
+        <div class="contact-info">
+          <div class="info">
+            <h3>📍 Address</h3>
+            <address>
+              Street No. 2,<br>
+              Navodaya Colony,<br>
+              Gudimalkapur,<br>
+              Hyderabad, Telangana – 500028
+            </address>
+          </div>
+
+          <div class="info">
+            <h3>📞 Phone</h3>
+            <p><a href="tel:+919502026562">+91 95020 26562</a></p>
+          </div>
+
+          <div class="info">
+            <h3>🕒 Business Hours</h3>
+            <p>Open Daily<br>9:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <div style="max-width:var(--max-width);margin:0 auto;padding:0 6%;">
+      <h3>🌸 Triveni Flower Shop</h3>
+      <p>Fresh Flowers • Wedding Garlands • Decorations</p>
+      <p style="margin-top:12px">© 2026 Triveni Flower Shop. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- LocalBusiness structured data (update fields like url, geo coords if you have them) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Florist",
+    "name": "Triveni Flower Shop",
+    "image": "https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=800&q=80",
+    "telephone": "+919502026562",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Street No. 2, Navodaya Colony, Gudimalkapur",
+      "addressLocality": "Hyderabad",
+      "addressRegion": "Telangana",
+      "postalCode": "500028",
+      "addressCountry": "IN"
+    },
+    "openingHours": ["Mo-Su 09:00-18:00"],
+    "url": "https://example.com"
+  }
+  </script>
+
+  <script>
+    // Mobile nav toggle
+    (function(){
+      const toggle = document.getElementById('navToggle');
+      const nav = document.getElementById('primaryNav');
+
+      function setExpanded(val){
+        toggle.setAttribute('aria-expanded', String(val));
+        if(val) nav.classList.add('visible');
+        else nav.classList.remove('visible');
+      }
+
+      toggle.addEventListener('click', function(){
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        setExpanded(!expanded);
+      });
+
+      // Close nav when a link is clicked (mobile)
+      nav.addEventListener('click', function(e){
+        if(e.target.tagName === 'A' && window.innerWidth <= 768){
+          setExpanded(false);
+        }
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') setExpanded(false);
+      });
+
+      // Ensure nav state on resize
+      window.addEventListener('resize', function(){
+        if(window.innerWidth > 768){
+          nav.classList.remove('visible');
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
